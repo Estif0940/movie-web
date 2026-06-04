@@ -11,6 +11,8 @@
     --modal-bg: #ffffff;
     --input-bg: #ffffff;
     --input-border: #ddd;
+    --primary-hover: #c1121f;
+    --alt-section-bg: rgba(0, 0, 0, 0.03);
     --transition: all 0.3s ease;
     --section-spacing: 5rem;
 }
@@ -28,6 +30,7 @@
     --modal-bg: #1e1e1e;
     --input-bg: #2d2d2d;
     --input-border: #444;
+    --alt-section-bg: rgba(255, 255, 255, 0.03);
 }
 
 * {
@@ -47,6 +50,10 @@ body {
     color: var(--text-color);
     line-height: 1.6;
     transition: var(--transition);
+}
+
+input, textarea, button, select {
+    font-family: inherit;
 }
 
 .container {
@@ -201,23 +208,25 @@ section {
 }
 
 .search-container {
-    display: flex;
     max-width: 500px;
     margin: 0 auto;
 }
 
-.search-container input {
-    flex: 1;
-    padding: 0.8rem 1rem;
-    border: none;
-    border-radius: 4px 0 0 4px;
-    font-family: 'Noto Sans Ethiopic', sans-serif;
-    background-color: var(--input-bg);
-    color: var(--text-color);
-    border: 1px solid var(--input-border);
+/* Shared input-group pattern (search bar, newsletter) */
+.input-group {
+    display: flex;
 }
 
-.search-container button {
+.input-group input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--input-border);
+    border-radius: 4px 0 0 4px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.input-group button {
     background-color: var(--primary-color);
     color: white;
     border: none;
@@ -227,8 +236,8 @@ section {
     transition: var(--transition);
 }
 
-.search-container button:hover {
-    background-color: #c1121f;
+.input-group button:hover {
+    background-color: var(--primary-hover);
 }
 
 /* Movies Section */
@@ -308,14 +317,14 @@ section {
     font-size: 0.9rem;
 }
 
-/* New Movies Section */
-.new-movies {
-    background-color: rgba(0, 0, 0, 0.03);
-    padding: var(--section-spacing) 0;
+/* Alternating Section Background */
+.section-alt-bg {
+    background-color: var(--alt-section-bg);
 }
 
-.dark-mode .new-movies {
-    background-color: rgba(255, 255, 255, 0.03);
+/* New Movies Section */
+.new-movies {
+    padding: var(--section-spacing) 0;
 }
 
 .movie-slider {
@@ -356,7 +365,7 @@ section {
 }
 
 .slider-arrow:hover {
-    background-color: #c1121f;
+    background-color: var(--primary-hover);
 }
 
 .slider-arrow.prev {
@@ -388,7 +397,6 @@ section {
     border-radius: 30px;
     cursor: pointer;
     transition: var(--transition);
-    font-family: 'Noto Sans Ethiopic', sans-serif;
 }
 
 .filter-btn:hover, .filter-btn.active {
@@ -399,12 +407,7 @@ section {
 
 /* Contact Section */
 .contact {
-    background-color: rgba(0, 0, 0, 0.03);
     padding: var(--section-spacing) 0;
-}
-
-.dark-mode .contact {
-    background-color: rgba(255, 255, 255, 0.03);
 }
 
 .contact-container {
@@ -475,7 +478,6 @@ section {
     border: 1px solid var(--input-border);
     background-color: var(--input-bg);
     color: var(--text-color);
-    font-family: 'Noto Sans Ethiopic', sans-serif;
     transition: var(--transition);
 }
 
@@ -492,12 +494,11 @@ section {
     border-radius: 4px;
     cursor: pointer;
     transition: var(--transition);
-    font-family: 'Noto Sans Ethiopic', sans-serif;
     font-weight: 500;
 }
 
 .submit-btn:hover {
-    background-color: #c1121f;
+    background-color: var(--primary-hover);
 }
 
 /* Modal */
@@ -612,30 +613,7 @@ footer {
 }
 
 .newsletter-form {
-    display: flex;
     margin-top: 1.5rem;
-}
-
-.newsletter-form input {
-    flex: 1;
-    padding: 0.8rem;
-    border: none;
-    border-radius: 4px 0 0 4px;
-    font-family: 'Noto Sans Ethiopic', sans-serif;
-}
-
-.newsletter-form button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 0 1.5rem;
-    border-radius: 0 4px 4px 0;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.newsletter-form button:hover {
-    background-color: #c1121f;
 }
 
 .footer-bottom {
