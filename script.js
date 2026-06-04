@@ -1,107 +1,47 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Sample movie data
-    const movies = [
-        {
-            id: 1,
-            title: "አዛምድ",
-            year: "2022",
-            thumbnail: "images/azamd.jfif",
-            videoSrc: "https://example.com/videos/tizita.mp4",
-            category: "comedy"
-        },
-        {
-            id: 2,
-            title: "ፍቅር እስከ መቃብር",
-            year: "2021",
-            thumbnail: "images/fikr eske meqabir.jfif",
-            videoSrc: "https://example.com/videos/fikir-eske-mekabir.mp4",
-            category: "romance"
-        },
-        {
-            id: 3,
-            title: "ሰማያዊ ፈረስ",
-            year: "2023",
-            thumbnail: "images/semayawi feres.jfif",
-            videoSrc: "https://example.com/videos/semayawi-feres.mp4",
-            category: "action"
-        },
-        {
-            id: 4,
-            title: "የታገተ ፊቅር",
-            year: "2020",
-            thumbnail: "images/yetagete fikr.jfif",
-            videoSrc: "https://example.com/videos/yefiker-wazema.mp4",
-            category: "romance"
-        },
-        {
-            id: 5,
-            title: "ለፊቅሬ ስል",
-            year: "2022",
-            thumbnail: "images/lefkre sel.jfif",
-            videoSrc: "https://example.com/videos/lib-weled.mp4",
-            category: "drama"
-        },
-        {
-            id: 6,
-            title: "ጓደኛ ዞን",
-            year: "2021",
-            thumbnail: "images/guadegna zon.jfif",
-            videoSrc: "https://example.com/videos/key-sert.mp4",
-            category: "action"
-        },
-        {
-            id: 7,
-            title: "ዘመኔ",
-            year: "2023",
-            thumbnail: "images/zemene.jfif",
-            videoSrc: "https://example.com/videos/zemen.mp4",
-            category: "drama"
-        },
-        {
-            id: 8,
-            title: "የሱፍ አበባ",
-            year: "2020",
-            thumbnail: "images/yesuf abeba.jfif",
-            videoSrc: "https://example.com/videos/abeba.mp4",
-            category: "romance"
-        }
+    // Consolidated movie data with isNew flag to avoid duplicate arrays
+    const allMovies = [
+        { id: 1,  title: "አዛምድ",          year: "2022", thumbnail: "images/azamd.jfif",              videoSrc: "https://example.com/videos/tizita.mp4",          category: "comedy",  isNew: false },
+        { id: 2,  title: "ፍቅር እስከ መቃብር",  year: "2021", thumbnail: "images/fikr eske meqabir.jfif",  videoSrc: "https://example.com/videos/fikir-eske-mekabir.mp4", category: "romance", isNew: false },
+        { id: 3,  title: "ሰማያዊ ፈረስ",      year: "2023", thumbnail: "images/semayawi feres.jfif",     videoSrc: "https://example.com/videos/semayawi-feres.mp4",   category: "action",  isNew: false },
+        { id: 4,  title: "የታገተ ፊቅር",      year: "2020", thumbnail: "images/yetagete fikr.jfif",      videoSrc: "https://example.com/videos/yefiker-wazema.mp4",   category: "romance", isNew: false },
+        { id: 5,  title: "ለፊቅሬ ስል",       year: "2022", thumbnail: "images/lefkre sel.jfif",         videoSrc: "https://example.com/videos/lib-weled.mp4",        category: "drama",   isNew: false },
+        { id: 6,  title: "ጓደኛ ዞን",        year: "2021", thumbnail: "images/guadegna zon.jfif",       videoSrc: "https://example.com/videos/key-sert.mp4",         category: "action",  isNew: false },
+        { id: 7,  title: "ዘመኔ",            year: "2023", thumbnail: "images/zemene.jfif",             videoSrc: "https://example.com/videos/zemen.mp4",            category: "drama",   isNew: false },
+        { id: 8,  title: "የሱፍ አበባ",       year: "2020", thumbnail: "images/yesuf abeba.jfif",        videoSrc: "https://example.com/videos/abeba.mp4",            category: "romance", isNew: false },
+        { id: 9,  title: "ፍቅር በቃኝ",       year: "2023", thumbnail: "images/fikr bekagn.jfif",        videoSrc: "https://example.com/videos/selam-ethiopia.mp4",   category: "drama",   isNew: true },
+        { id: 10, title: "ህዳር",            year: "2023", thumbnail: "images/hidar.jfif",              videoSrc: "https://example.com/videos/guzo.mp4",             category: "action",  isNew: true },
+        { id: 11, title: "አንድ ታሪክ",       year: "2023", thumbnail: "images/and tarik.jfif",          videoSrc: "https://example.com/videos/mistir.mp4",           category: "drama",   isNew: true },
+        { id: 12, title: "አናስገባም",        year: "2023", thumbnail: "images/anasgebam.jfif",          videoSrc: "https://example.com/videos/tseday.mp4",           category: "comedy",  isNew: true }
     ];
 
-    // New movies data
-    const newMovies = [
-        {
-            id: 9,
-            title: "ፍቅር በቃኝ",
-            year: "2023",
-            thumbnail: "images/fikr bekagn.jfif",
-            videoSrc: "https://example.com/videos/selam-ethiopia.mp4",
-            category: "drama"
-        },
-        {
-            id: 10,
-            title: "ህዳር",
-            year: "2023",
-            thumbnail: "images/hidar.jfif",
-            videoSrc: "https://example.com/videos/guzo.mp4",
-            category: "action"
-        },
-        {
-            id: 11,
-            title: "አንድ ታሪክ",
-            year: "2023",
-            thumbnail: "images/and tarik.jfif",
-            videoSrc: "https://example.com/videos/mistir.mp4",
-            category: "drama"
-        },
-        {
-            id: 12,
-            title: "አናስገባም",
-            year: "2023",
-            thumbnail: "images/anasgebam.jfif",
-            videoSrc: "https://example.com/videos/tseday.mp4",
-            category: "comedy"
-        }
+    const movies = allMovies.filter(m => !m.isNew);
+    const newMovies = allMovies.filter(m => m.isNew);
+
+    // Shared navigation items (single source of truth for all nav menus)
+    const navItems = [
+        { href: '#home',       label: 'መነሻ' },
+        { href: '#new-movies', label: 'አዲስ ፊልሞች' },
+        { href: '#catalog',    label: 'መዝገብ' },
+        { href: '#contact',    label: 'አግኙን' }
     ];
+
+    // Populate nav links from shared data into all three containers
+    function populateNav(containerId) {
+        const container = document.getElementById(containerId);
+        navItems.forEach((item, i) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = item.href;
+            a.textContent = item.label;
+            if (i === 0) a.classList.add('active');
+            li.appendChild(a);
+            container.appendChild(li);
+        });
+    }
+    populateNav('desktop-nav');
+    populateNav('mobile-nav');
+    populateNav('footer-nav');
 
     // DOM Elements
     const darkModeToggle = document.getElementById('dark-mode-toggle');
@@ -194,67 +134,48 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Render Movies
+    // Shared utility: create a movie card element
+    function createMovieCard(movie, options) {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        if (options && options.minWidth) {
+            card.style.minWidth = options.minWidth;
+        }
+        card.innerHTML = `
+            <div class="movie-thumbnail">
+                <img src="${movie.thumbnail}" alt="${movie.title}">
+                <div class="play-button" data-id="${movie.id}">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="movie-info">
+                <h3 class="movie-title">${movie.title}</h3>
+                <p class="movie-year">${movie.year}</p>
+            </div>
+        `;
+        card.querySelector('.play-button').addEventListener('click', () => {
+            openVideoModal(movie);
+        });
+        return card;
+    }
+
+    // Render a list of movies into a container
     function renderMovies(movieList, container) {
         container.innerHTML = '';
-        
         if (movieList.length === 0) {
             container.innerHTML = '<p class="no-results">ምንም ፊልም አልተገኘም</p>';
             return;
         }
-        
         movieList.forEach(movie => {
-            const movieCard = document.createElement('div');
-            movieCard.className = 'movie-card';
-            movieCard.innerHTML = `
-                <div class="movie-thumbnail">
-                    <img src="${movie.thumbnail}" alt="${movie.title}">
-                    <div class="play-button" data-id="${movie.id}">
-                        <i class="fas fa-play"></i>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h3 class="movie-title">${movie.title}</h3>
-                    <p class="movie-year">${movie.year}</p>
-                </div>
-            `;
-            container.appendChild(movieCard);
-            
-            // Add click event to play button
-            const playButton = movieCard.querySelector('.play-button');
-            playButton.addEventListener('click', () => {
-                openVideoModal(movie);
-            });
+            container.appendChild(createMovieCard(movie));
         });
     }
 
-    // Render New Movies Slider
+    // Render New Movies Slider (reuses createMovieCard)
     function renderNewMovies() {
         newMoviesSlider.innerHTML = '';
-        
         newMovies.forEach(movie => {
-            const movieCard = document.createElement('div');
-            movieCard.className = 'movie-card';
-            movieCard.style.minWidth = '250px';
-            movieCard.innerHTML = `
-                <div class="movie-thumbnail">
-                    <img src="${movie.thumbnail}" alt="${movie.title}">
-                    <div class="play-button" data-id="${movie.id}">
-                        <i class="fas fa-play"></i>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h3 class="movie-title">${movie.title}</h3>
-                    <p class="movie-year">${movie.year}</p>
-                </div>
-            `;
-            newMoviesSlider.appendChild(movieCard);
-            
-            // Add click event to play button
-            const playButton = movieCard.querySelector('.play-button');
-            playButton.addEventListener('click', () => {
-                openVideoModal(movie);
-            });
+            newMoviesSlider.appendChild(createMovieCard(movie, { minWidth: '250px' }));
         });
     }
 
