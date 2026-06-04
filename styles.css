@@ -293,6 +293,24 @@ section {
     opacity: 1;
 }
 
+.movie-thumbnail.img-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card-bg);
+    border: 2px dashed var(--input-border);
+}
+
+.movie-thumbnail.img-error img {
+    position: static;
+    width: auto;
+    height: auto;
+    object-fit: initial;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
 .movie-info {
     padding: 1rem;
 }
