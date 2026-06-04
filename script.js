@@ -194,37 +194,64 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Build a movie card element using safe DOM APIs (no innerHTML with user data)
+    function createMovieCard(movie) {
+        const movieCard = document.createElement('div');
+        movieCard.className = 'movie-card';
+
+        const thumbnail = document.createElement('div');
+        thumbnail.className = 'movie-thumbnail';
+
+        const img = document.createElement('img');
+        img.setAttribute('src', movie.thumbnail);
+        img.setAttribute('alt', movie.title);
+        thumbnail.appendChild(img);
+
+        const playButton = document.createElement('div');
+        playButton.className = 'play-button';
+        playButton.setAttribute('data-id', String(movie.id));
+        const playIcon = document.createElement('i');
+        playIcon.className = 'fas fa-play';
+        playButton.appendChild(playIcon);
+        thumbnail.appendChild(playButton);
+
+        const movieInfo = document.createElement('div');
+        movieInfo.className = 'movie-info';
+
+        const title = document.createElement('h3');
+        title.className = 'movie-title';
+        title.textContent = movie.title;
+        movieInfo.appendChild(title);
+
+        const year = document.createElement('p');
+        year.className = 'movie-year';
+        year.textContent = movie.year;
+        movieInfo.appendChild(year);
+
+        movieCard.appendChild(thumbnail);
+        movieCard.appendChild(movieInfo);
+
+        playButton.addEventListener('click', () => {
+            openVideoModal(movie);
+        });
+
+        return movieCard;
+    }
+
     // Render Movies
     function renderMovies(movieList, container) {
         container.innerHTML = '';
         
         if (movieList.length === 0) {
-            container.innerHTML = '<p class="no-results">ምንም ፊልም አልተገኘም</p>';
+            const noResults = document.createElement('p');
+            noResults.className = 'no-results';
+            noResults.textContent = 'ምንም ፊልም አልተገኘም';
+            container.appendChild(noResults);
             return;
         }
         
         movieList.forEach(movie => {
-            const movieCard = document.createElement('div');
-            movieCard.className = 'movie-card';
-            movieCard.innerHTML = `
-                <div class="movie-thumbnail">
-                    <img src="${movie.thumbnail}" alt="${movie.title}">
-                    <div class="play-button" data-id="${movie.id}">
-                        <i class="fas fa-play"></i>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h3 class="movie-title">${movie.title}</h3>
-                    <p class="movie-year">${movie.year}</p>
-                </div>
-            `;
-            container.appendChild(movieCard);
-            
-            // Add click event to play button
-            const playButton = movieCard.querySelector('.play-button');
-            playButton.addEventListener('click', () => {
-                openVideoModal(movie);
-            });
+            container.appendChild(createMovieCard(movie));
         });
     }
 
@@ -233,28 +260,9 @@ document.addEventListener('DOMContentLoaded', function() {
         newMoviesSlider.innerHTML = '';
         
         newMovies.forEach(movie => {
-            const movieCard = document.createElement('div');
-            movieCard.className = 'movie-card';
+            const movieCard = createMovieCard(movie);
             movieCard.style.minWidth = '250px';
-            movieCard.innerHTML = `
-                <div class="movie-thumbnail">
-                    <img src="${movie.thumbnail}" alt="${movie.title}">
-                    <div class="play-button" data-id="${movie.id}">
-                        <i class="fas fa-play"></i>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h3 class="movie-title">${movie.title}</h3>
-                    <p class="movie-year">${movie.year}</p>
-                </div>
-            `;
             newMoviesSlider.appendChild(movieCard);
-            
-            // Add click event to play button
-            const playButton = movieCard.querySelector('.play-button');
-            playButton.addEventListener('click', () => {
-                openVideoModal(movie);
-            });
         });
     }
 
